@@ -21,3 +21,5 @@ npm-debug.log
 pnpm-debug.log
 .idea/
 .vscode/
+
+tsconfig.tsbuildinfo
