@@ -1,0 +1,20 @@
+{
+  "sources": [
+    "Desktop Landing Page.svg",
+    "Doctor's POV Mobile (1).svg",
+    "Doctor's POV Desktop.svg",
+    "Patient's POV Desktop.svg",
+    "Patient's POV Mobile (1).svg"
+  ],
+  "branches_complete_for_supplied_design_set": [
+    "public website",
+    "doctor mobile",
+    "doctor desktop",
+    "patient mobile",
+    "patient desktop",
+    "authentication",
+    "sign-up/onboarding"
+  ],
+  "patient_mobile_screen_count_estimate": 41,
+  "shared_role_selection_confirmed": true
+}

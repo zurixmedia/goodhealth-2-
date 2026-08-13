@@ -1,0 +1,39 @@
+{
+  "name": "goodhealth",
+  "private": true,
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "dotenv -e .env.local -o -- next dev",
+    "build": "dotenv -e .env.local -o -- next build",
+    "start": "dotenv -e .env.local -o -- next start",
+    "lint": "dotenv -e .env.local -o -- next lint",
+    "typecheck": "dotenv -e .env.local -o -- tsc --noEmit",
+    "test": "dotenv -e .env.local -o -- tsx --test lib/**/*.test.ts",
+    "prisma:generate": "dotenv -e .env.local -o -- prisma generate",
+    "prisma:validate": "dotenv -e .env.local -o -- prisma validate",
+    "prisma:migrate:dev": "dotenv -e .env.local -o -- prisma migrate dev"
+  },
+  "dependencies": {
+    "@prisma/client": "5.16.0",
+    "bcryptjs": "^3.0.0",
+    "dotenv": "^17.4.2",
+    "next": "15.4.7",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.3",
+    "@types/node": "20.14.2",
+    "@types/react": "18.3.4",
+    "@types/react-dom": "18.3.0",
+    "dotenv-cli": "^11.0.0",
+    "eslint": "9.20.0",
+    "eslint-config-next": "15.4.7",
+    "prisma": "5.16.0",
+    "tsx": "^4.20.3",
+    "typescript": "5.5.4"
+  }
+}
