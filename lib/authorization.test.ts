@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { RoleType, UserStatus } from "@prisma/client";
 import {
   getProtectedRouteBoundary,
+  getRouteAccessDecision,
   hasAnyRole,
   hasRole,
   isAuthenticatedUser,
@@ -85,4 +86,48 @@ test("route boundary helper keeps public, authenticated, and role-protected area
   assert.equal(getProtectedRouteBoundary("/patient/profile"), "patient");
   assert.equal(getProtectedRouteBoundary("/doctor/availability"), "doctor");
   assert.equal(getProtectedRouteBoundary("/api/me"), "authenticated");
+});
+
+test("route access decisions enforce patient and doctor application boundaries", () => {
+  const patient = makeUser({ roles: [RoleType.PATIENT] });
+  const doctor = makeUser({ roles: [RoleType.DOCTOR] });
+
+  assert.deepEqual(getRouteAccessDecision(null, "/patient"), {
+    allowed: false,
+    reason: "auth",
+    redirectTo: "/sign-in",
+  });
+
+  assert.deepEqual(getRouteAccessDecision(patient, "/patient"), {
+    allowed: true,
+    reason: null,
+    redirectTo: null,
+  });
+
+  assert.deepEqual(getRouteAccessDecision(doctor, "/patient"), {
+    allowed: false,
+    reason: "role",
+    redirectTo: "/",
+  });
+
+  assert.deepEqual(getRouteAccessDecision(patient, "/doctor"), {
+    allowed: false,
+    reason: "role",
+    redirectTo: "/",
+  });
+
+  assert.deepEqual(getRouteAccessDecision(doctor, "/doctor"), {
+    allowed: true,
+    reason: null,
+    redirectTo: null,
+  });
+
+  assert.deepEqual(
+    getRouteAccessDecision(makeUser({ roles: [] }), "/patient"),
+    {
+      allowed: false,
+      reason: "role",
+      redirectTo: "/",
+    },
+  );
 });

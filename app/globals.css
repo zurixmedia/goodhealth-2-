@@ -299,6 +299,71 @@ img {
   color: var(--gh-text-muted);
 }
 
+.gh-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.gh-field {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.gh-field__label {
+  font-weight: 600;
+  color: var(--gh-text);
+}
+
+.gh-form__controls {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.gh-form__meta {
+  margin: 0;
+  color: var(--gh-text-muted);
+  text-align: center;
+}
+
+.gh-form__meta a,
+.gh-link {
+  color: var(--gh-primary);
+  font-weight: 600;
+}
+
+.gh-form__error,
+.gh-form__success,
+.gh-form__status {
+  margin: 0;
+  padding: 0.75rem 0.875rem;
+  border-radius: 0.75rem;
+  border: 1px solid transparent;
+  line-height: 1.5;
+}
+
+.gh-form__error {
+  background: rgba(198, 40, 40, 0.08);
+  border-color: rgba(198, 40, 40, 0.12);
+  color: var(--gh-error);
+}
+
+.gh-form__success {
+  background: rgba(31, 157, 103, 0.08);
+  border-color: rgba(31, 157, 103, 0.12);
+  color: var(--gh-success);
+}
+
+.gh-form__status {
+  background: rgba(0, 37, 191, 0.05);
+  border-color: rgba(0, 37, 191, 0.12);
+  color: var(--gh-primary);
+}
+
+.gh-alert {
+  display: grid;
+  gap: 1rem;
+}
+
 .gh-shell--app {
   display: grid;
   grid-template-columns: var(--gh-sidebar-width) minmax(0, 1fr);
@@ -359,9 +424,465 @@ img {
   padding: 1.5rem;
 }
 
+.gh-patient-entry {
+  display: grid;
+  gap: 1.5rem;
+}
+
 .gh-shell__footer {
   padding: 1rem 0 2rem;
   color: var(--gh-text-muted);
+}
+
+.gh-landing {
+  padding: 3rem 0 4rem;
+}
+
+.gh-landing__hero {
+  padding: 2rem 0 3rem;
+}
+
+.gh-landing__hero-inner {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.gh-landing__copy h1 {
+  margin: 1rem 0 1rem;
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+
+.gh-landing__copy p {
+  margin: 0 0 1.5rem;
+  max-width: 38rem;
+  color: var(--gh-text-muted);
+  font-size: 1.06rem;
+  line-height: 1.7;
+}
+
+.gh-landing__actions,
+.gh-landing__cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.gh-landing__meta {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.25rem;
+  color: var(--gh-text-muted);
+  font-size: 0.9rem;
+}
+
+.gh-landing__meta li {
+  position: relative;
+  padding-left: 1rem;
+}
+
+.gh-landing__meta li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--gh-primary);
+}
+
+.gh-landing__visual {
+  display: flex;
+  justify-content: center;
+}
+
+.gh-landing__panel {
+  width: min(100%, 35rem);
+  padding: 1rem;
+  border-radius: 1.5rem;
+  background: linear-gradient(180deg, #ffffff 0%, #f8f7ff 100%);
+}
+
+.gh-landing__panel-topline {
+  display: flex;
+  gap: 0.5rem;
+  padding-bottom: 1rem;
+}
+
+.gh-landing__dot {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+}
+
+.gh-landing__dot--blue {
+  background: var(--gh-primary);
+}
+
+.gh-landing__dot--gold {
+  background: var(--gh-accent);
+}
+
+.gh-landing__dot--gray {
+  background: var(--gh-border);
+}
+
+.gh-landing__panel-card {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1rem;
+  background: var(--gh-surface);
+  border: 1px solid var(--gh-border-soft);
+  border-radius: 1rem;
+}
+
+.gh-landing__panel-card strong {
+  font-size: 1.1rem;
+}
+
+.gh-landing__panel-card small,
+.gh-landing__eyebrow {
+  color: var(--gh-text-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.gh-landing__panel-card--primary {
+  background: linear-gradient(135deg, var(--gh-primary-soft) 0%, #eef6ff 100%);
+  border-color: rgba(0, 37, 191, 0.12);
+  margin-bottom: 0.9rem;
+}
+
+.gh-landing__panel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.gh-landing__list {
+  display: grid;
+  gap: 0.65rem;
+  padding-top: 0.25rem;
+}
+
+.gh-landing__list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid var(--gh-border-soft);
+  border-radius: 0.8rem;
+  background: var(--gh-surface-strong);
+  color: var(--gh-text);
+}
+
+.gh-section {
+  padding: 2rem 0 4rem;
+}
+
+.gh-section--muted {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.gh-section__header {
+  margin-bottom: 2rem;
+}
+
+.gh-section__header h2 {
+  margin: 0.9rem 0 0;
+  font-size: clamp(2rem, 3vw, 3rem);
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+
+.gh-feature-grid,
+.gh-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.gh-feature-card,
+.gh-plan-card {
+  padding: 1.5rem;
+}
+
+.gh-feature-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: var(--gh-primary-soft);
+  color: var(--gh-primary);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.gh-feature-card h3,
+.gh-plan-card h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.3rem;
+}
+
+.gh-feature-card p,
+.gh-plan-card p {
+  margin: 0;
+  color: var(--gh-text-muted);
+  line-height: 1.6;
+}
+
+.gh-landing__stack {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.gh-landing__stack-copy h2 {
+  margin: 0.9rem 0 0;
+  font-size: clamp(2rem, 3vw, 3rem);
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+
+.gh-landing__stack-points {
+  display: grid;
+  gap: 1rem;
+}
+
+.gh-landing__stack-item {
+  display: grid;
+  gap: 0.4rem;
+  padding: 1rem 1.1rem;
+  border-radius: 1rem;
+  background: var(--gh-surface-strong);
+  border: 1px solid var(--gh-border-soft);
+}
+
+.gh-landing__stack-item strong {
+  font-size: 1.1rem;
+}
+
+.gh-landing__stack-item span {
+  color: var(--gh-text-muted);
+  line-height: 1.6;
+}
+
+.gh-landing__divider {
+  margin: 0;
+}
+
+.gh-plan-card {
+  display: grid;
+  gap: 1rem;
+}
+
+.gh-plan-card--featured {
+  border-color: rgba(0, 37, 191, 0.3);
+  background: linear-gradient(
+    180deg,
+    var(--gh-primary-soft) 0%,
+    rgba(255, 255, 255, 0.8) 100%
+  );
+}
+
+.gh-plan-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-weight: 700;
+}
+
+.gh-plan-card__price {
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+
+.gh-plan-card__price small {
+  font-size: 0.92rem;
+  color: var(--gh-text-muted);
+  letter-spacing: 0;
+}
+
+.gh-plan-card ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--gh-text-muted);
+  display: grid;
+  gap: 0.55rem;
+  line-height: 1.6;
+}
+
+.gh-button--full {
+  width: 100%;
+}
+
+.gh-landing__cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--gh-surface-strong);
+  border: 1px solid var(--gh-border-soft);
+  border-radius: 1.4rem;
+  padding: 1.5rem 1.75rem;
+}
+
+.gh-landing__cta h2 {
+  margin: 0.75rem 0 0;
+  font-size: clamp(1.7rem, 2.5vw, 2.5rem);
+  letter-spacing: -0.04em;
+}
+
+.gh-button {
+  text-decoration: none;
+}
+
+.gh-button--lg {
+  min-height: 3.25rem;
+}
+
+.gh-pricing-page,
+.gh-help-page {
+  display: grid;
+  gap: 2rem;
+  padding: 2rem 0 3rem;
+}
+
+.gh-page-header {
+  display: grid;
+  gap: 1rem;
+}
+
+.gh-page-header h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  letter-spacing: -0.05em;
+  line-height: 1.06;
+}
+
+.gh-page-header p {
+  margin: 0;
+  max-width: 52rem;
+  color: var(--gh-text-muted);
+  line-height: 1.7;
+}
+
+.gh-plan-grid--wide {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.gh-pricing-comparison,
+.gh-help-faq {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.gh-pricing-table {
+  overflow: hidden;
+}
+
+.gh-pricing-table__head,
+.gh-pricing-table__row {
+  display: grid;
+  grid-template-columns: 1.3fr repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: center;
+}
+
+.gh-pricing-table__head {
+  padding: 1rem 1.25rem;
+  font-weight: 700;
+  background: var(--gh-primary-soft);
+  color: var(--gh-primary);
+}
+
+.gh-pricing-table__row {
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--gh-divider);
+  color: var(--gh-text);
+}
+
+.gh-pricing-table__row span {
+  line-height: 1.5;
+}
+
+.gh-pricing-table__row span:first-child {
+  font-weight: 600;
+}
+
+.gh-help-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.gh-help-card,
+.gh-faq-item {
+  padding: 1.5rem;
+}
+
+.gh-help-card h3,
+.gh-faq-item h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.2rem;
+}
+
+.gh-help-card p,
+.gh-faq-item p {
+  margin: 0;
+  color: var(--gh-text-muted);
+  line-height: 1.7;
+}
+
+.gh-faq-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.gh-help-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--gh-surface-strong);
+  border: 1px solid var(--gh-border-soft);
+  border-radius: 1.4rem;
+  padding: 1.5rem 1.75rem;
+}
+
+.gh-help-cta h2 {
+  margin: 0.75rem 0 0;
+  font-size: clamp(1.7rem, 2.25vw, 2.4rem);
+  letter-spacing: -0.04em;
+}
+
+.gh-inline-list {
+  margin: 0.75rem 0 1rem;
+  padding-left: 1.25rem;
+  color: var(--gh-text-muted);
+  display: grid;
+  gap: 0.5rem;
+  line-height: 1.6;
+}
+
+.gh-help-divider {
+  margin: 0;
 }
 
 @media (max-width: 767px) {
@@ -378,8 +899,48 @@ img {
     grid-template-columns: 1fr;
   }
 
+  .gh-app-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
   .gh-sidebar {
     border-right: 0;
     border-bottom: 1px solid var(--gh-divider);
+  }
+
+  .gh-landing {
+    padding-top: 1.5rem;
+  }
+
+  .gh-landing__hero-inner,
+  .gh-landing__stack,
+  .gh-feature-grid,
+  .gh-plan-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gh-landing__hero {
+    padding-top: 0.5rem;
+  }
+
+  .gh-landing__panel {
+    width: 100%;
+  }
+
+  .gh-landing__cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .gh-landing__cta-actions,
+  .gh-landing__actions {
+    width: 100%;
+  }
+
+  .gh-button--full,
+  .gh-landing__cta-actions .gh-button,
+  .gh-landing__actions .gh-button {
+    width: 100%;
   }
 }

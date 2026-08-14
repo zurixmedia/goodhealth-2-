@@ -126,7 +126,14 @@ export function getProtectedRouteBoundary(
   if (
     normalized === "/" ||
     normalized.startsWith("/pricing") ||
-    normalized.startsWith("/help")
+    normalized.startsWith("/help") ||
+    normalized.startsWith("/sign-in") ||
+    normalized.startsWith("/sign-up") ||
+    normalized.startsWith("/forgot-password") ||
+    normalized.startsWith("/reset-password") ||
+    normalized.startsWith("/verify-email") ||
+    normalized.startsWith("/auth") ||
+    normalized.startsWith("/api/auth")
   ) {
     return "public";
   }
@@ -139,11 +146,56 @@ export function getProtectedRouteBoundary(
     return "doctor";
   }
 
-  if (normalized.startsWith("/auth") || normalized.startsWith("/api/auth")) {
-    return "public";
+  return "authenticated";
+}
+
+export function getRouteAccessDecision(
+  user: AuthorizationUser | null | undefined,
+  pathname: string,
+): {
+  allowed: boolean;
+  reason: "auth" | "role" | null;
+  redirectTo: string | null;
+} {
+  const boundary = getProtectedRouteBoundary(pathname);
+
+  if (boundary === "public") {
+    return { allowed: true, reason: null, redirectTo: null };
   }
 
-  return "authenticated";
+  if (!isAuthenticatedUser(user)) {
+    return {
+      allowed: false,
+      reason: "auth",
+      redirectTo: "/sign-in",
+    };
+  }
+
+  if (boundary === "patient" && !hasRole(user, RoleType.PATIENT)) {
+    return {
+      allowed: false,
+      reason: "role",
+      redirectTo: "/",
+    };
+  }
+
+  if (boundary === "doctor" && !hasRole(user, RoleType.DOCTOR)) {
+    return {
+      allowed: false,
+      reason: "role",
+      redirectTo: "/",
+    };
+  }
+
+  if (user.status !== UserStatus.ACTIVE) {
+    return {
+      allowed: false,
+      reason: "auth",
+      redirectTo: "/sign-in",
+    };
+  }
+
+  return { allowed: true, reason: null, redirectTo: null };
 }
 
 export function getAuthorizationFailureMessage(error: unknown): string {

@@ -20,7 +20,8 @@ export function PublicShell({ children, header, footer }: PublicShellProps) {
               <Link href="/">Home</Link>
               <Link href="/pricing">Pricing</Link>
               <Link href="/help">Help</Link>
-              <Link href="/auth/sign-in">Sign in</Link>
+              <Link href="/sign-in">Sign in</Link>
+              <Link href="/sign-up">Sign up</Link>
             </nav>
           )}
         </div>
