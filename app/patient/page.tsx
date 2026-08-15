@@ -18,7 +18,8 @@ export default async function PatientHomePage() {
         <div className="gh-badge gh-badge--info">Patient app</div>
         <h1>Welcome back, {user?.name ?? user?.email}</h1>
         <p>
-          Access your appointments, review your care status, and manage your membership.
+          Access your appointments, review your care status, and manage your
+          membership.
         </p>
       </div>
 

@@ -11,7 +11,7 @@ export default async function DoctorHomePage() {
   const todayAppointmentCount = dashboardData.appointments.length;
   const weekAppointmentCount = dashboardData.weekAppointments.length;
   const pendingLeaveCount = dashboardData.leaveRequests.filter(
-    (r) => r.status === "PENDING"
+    (r) => r.status === "PENDING",
   ).length;
 
   return (
@@ -21,7 +21,10 @@ export default async function DoctorHomePage() {
           <div className="gh-badge gh-badge--info">Doctor overview</div>
           <h1>Welcome back, {user?.name ?? user?.email}</h1>
         </div>
-        <button type="button" className="gh-button gh-button--primary gh-button--md">
+        <button
+          type="button"
+          className="gh-button gh-button--primary gh-button--md"
+        >
           New appointment
         </button>
       </header>
@@ -30,12 +33,16 @@ export default async function DoctorHomePage() {
         <article className="gh-card gh-stat-card">
           <span className="gh-stat-card__label">Today</span>
           <strong>{todayAppointmentCount}</strong>
-          <small>{todayAppointmentCount === 1 ? "appointment" : "appointments"}</small>
+          <small>
+            {todayAppointmentCount === 1 ? "appointment" : "appointments"}
+          </small>
         </article>
         <article className="gh-card gh-stat-card">
           <span className="gh-stat-card__label">This week</span>
           <strong>{weekAppointmentCount}</strong>
-          <small>{weekAppointmentCount === 1 ? "scheduled" : "scheduled"}</small>
+          <small>
+            {weekAppointmentCount === 1 ? "scheduled" : "scheduled"}
+          </small>
         </article>
         <article className="gh-card gh-stat-card">
           <span className="gh-stat-card__label">Leave</span>
@@ -131,7 +138,9 @@ export default async function DoctorHomePage() {
               <div className="gh-avatar">DR</div>
               <div>
                 <strong>{user?.name ?? "Doctor"}</strong>
-                <small>{dashboardData.profile.specialization ?? "Specialist"}</small>
+                <small>
+                  {dashboardData.profile.specialization ?? "Specialist"}
+                </small>
               </div>
             </div>
             <div

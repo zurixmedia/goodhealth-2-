@@ -15,6 +15,7 @@ This document describes the implementation of the real data-access layer for the
 The Prisma schema (`prisma/schema.prisma`) provides comprehensive data modeling for all application workflows:
 
 #### User & Authentication Models
+
 - **User**: Core user account with email, name, status (ACTIVE|PENDING_VERIFICATION), roles via UserRole
 - **UserRole**: Join table linking User to roles (PATIENT|DOCTOR)
 - **Session**: Server-side session management with token and expiration
@@ -22,20 +23,24 @@ The Prisma schema (`prisma/schema.prisma`) provides comprehensive data modeling 
 - **EmailVerificationToken**: Email verification during signup
 
 #### Patient Models
+
 - **PatientProfile**: Extends User with patient-specific data (linked via userId)
 - **HealthInformation**: Patient medical history, conditions, allergies
 - **Subscription**: Membership plans with MembershipPlan, FamilyMember, and PaymentMethod relationships
 
 #### Doctor Models
+
 - **DoctorProfile**: Extends User with doctor-specific data (specialization, license number, verification status)
 - **Availability**: Doctor's open appointment slots (dayOfWeek, startTime, endTime)
 - **LeaveRequest**: Doctor's time-off requests with status tracking
 
 #### Appointment & Clinical Models
+
 - **Appointment**: Links PatientProfile ↔ DoctorProfile with Hospital, status, scheduling details
 - **Hospital**: Healthcare facility information (name, address, contact)
 
 #### Communication Models
+
 - **Message**: Individual message with sender/receiver
 - **Conversation**: Thread of messages between participants
 - **ConversationParticipant**: Join table for multi-party conversations
@@ -63,24 +68,28 @@ All data-access is mediated through `lib/repositories.ts` with built-in authoriz
 #### Patient Repositories
 
 **`getPatientDashboardData(patientUserId, authenticatedUserId?)`**
+
 - Returns: `{ user: UserSafe, profile: PatientProfile, appointments: Appointment[] }`
 - Authorization: Throws if `authenticatedUserId` doesn't match `patientUserId`
 - Query: Fetches user, patient profile (with subscription and health info), and upcoming appointments (30-day window)
 - Used by: `app/patient/page.tsx`
 
 **`getPatientProfileData(patientUserId, authenticatedUserId?)`**
+
 - Returns: `{ user: UserSafe, profile: Profile, patientProfile: PatientProfile | null }`
 - Authorization: Throws if `authenticatedUserId` doesn't match `patientUserId`
 - Query: Fetches user, generic profile, and patient-specific profile with health information
 - Used by: Patient profile screen (future implementation)
 
 **`getPatientSubscriptionData(patientUserId, authenticatedUserId?)`**
+
 - Returns: `Subscription | null`
 - Authorization: Throws if `authenticatedUserId` doesn't match `patientUserId`
 - Query: Fetches subscription with plan details, family members, and payment methods
 - Used by: Patient subscription/membership screens
 
 **`getPatientAppointmentHistory(patientUserId, authenticatedUserId?, limit=20)`**
+
 - Returns: `Appointment[]` (sorted by date descending)
 - Authorization: Throws if `authenticatedUserId` doesn't match `patientUserId`
 - Query: Fetches all patient appointments with doctor and hospital details
@@ -89,30 +98,35 @@ All data-access is mediated through `lib/repositories.ts` with built-in authoriz
 #### Doctor Repositories
 
 **`getDoctorDashboardData(doctorUserId, authenticatedUserId?)`**
+
 - Returns: `{ user: UserSafe, profile: DoctorProfile, appointments: Appointment[], weekAppointments: Appointment[], leaveRequests: LeaveRequest[] }`
 - Authorization: Throws if `authenticatedUserId` doesn't match `doctorUserId`
 - Query: Fetches today's appointments, this-week appointments, pending leave requests, and doctor profile
 - Used by: `app/doctor/page.tsx`
 
 **`getDoctorProfileData(doctorUserId, authenticatedUserId?)`**
+
 - Returns: `{ user: UserSafe, profile: Profile, doctorProfile: DoctorProfile | null }`
 - Authorization: Throws if `authenticatedUserId` doesn't match `doctorUserId`
 - Query: Fetches user, generic profile, and doctor-specific profile with hospital affiliation
 - Used by: `app/doctor/profile/page.tsx`
 
 **`getDoctorAppointmentHistory(doctorUserId, authenticatedUserId?, limit=20)`**
+
 - Returns: `Appointment[]` (sorted by date descending)
 - Authorization: Throws if `authenticatedUserId` doesn't match `doctorUserId`
 - Query: Fetches all doctor appointments with patient and hospital details
 - Used by: `app/doctor/appointments/page.tsx`
 
 **`getDoctorAvailabilitySchedule(doctorUserId, authenticatedUserId?, limit=7)`**
+
 - Returns: `Availability[]`
 - Authorization: Throws if `authenticatedUserId` doesn't match `doctorUserId`
 - Query: Fetches next N days of availability slots
 - Used by: `app/doctor/availability/page.tsx`
 
 **`getDoctorLeaveRequests(doctorUserId, authenticatedUserId?)`**
+
 - Returns: `LeaveRequest[]`
 - Authorization: Throws if `authenticatedUserId` doesn't match `doctorUserId`
 - Query: Fetches all leave requests (pending, approved, rejected)
@@ -136,6 +150,7 @@ export async function getPatientDashboardData(
 ```
 
 **Key characteristics:**
+
 - Optional `authenticatedUserId` parameter allows repository functions to work both with and without authentication checks
 - When provided, `authenticatedUserId` must match the resource owner
 - Throws `Error("Resource access denied")` on authorization failure
@@ -166,12 +181,14 @@ The `authenticatedUser` variable is captured from `requireRole()` to ensure Type
 ### Fully Integrated with Real Data
 
 #### Patient Application
+
 - ✅ **`app/patient/page.tsx`** (Dashboard)
   - Displays: appointment count, subscription status, profile completion
   - Data source: `getPatientDashboardData()`
   - Status: Live with real database queries
 
 #### Doctor Application
+
 - ✅ **`app/doctor/page.tsx`** (Dashboard)
   - Displays: today's and weekly appointment counts, leave requests, verification status
   - Data source: `getDoctorDashboardData()`
@@ -199,6 +216,7 @@ The `authenticatedUser` variable is captured from `requireRole()` to ensure Type
   - Future work: Connect `Conversation`, `Message`, `ConversationParticipant` models
 
 ### Designed but Not Yet Integrated
+
 - Patient appointments screen
 - Patient subscription/membership screen
 - Patient profile screen
@@ -211,12 +229,14 @@ The `authenticatedUser` variable is captured from `requireRole()` to ensure Type
 File: `lib/domain-data.test.ts`
 
 **Test Coverage:**
+
 1. ✅ "patient can access own dashboard data" — Creates patient, fetches data, validates profile ID
 2. ✅ "doctor can access own dashboard data" — Creates doctor, fetches data, validates profile ID
 3. ✅ "patient cannot access another patient's protected dashboard data" — Creates 2 patients, verifies cross-access throws
 4. ✅ "doctor cannot access another doctor's protected dashboard data" — Creates 2 doctors, verifies cross-access throws
 
 **Validation Results:**
+
 - All 4 domain-data tests pass
 - All 16 existing auth/authorization tests continue to pass
 - Total: **20/20 tests passing**
@@ -234,13 +254,16 @@ File: `lib/domain-data.test.ts`
 The following screen mockups and placeholder components still use mock data or static UI:
 
 **Static/Design References Only:**
+
 - Landing page screens (help, pricing, public landing)
 - Authentication screens (sign-in, sign-up, forgot-password, etc.)
 
 **Partially Integrated:**
+
 - Doctor messages screen: Uses client-side state with placeholder conversation data (no real Conversation/Message queries yet)
 
 **Not Yet Implemented:**
+
 - Patient appointment history screen
 - Patient subscription management screen
 - Patient profile screen
@@ -248,6 +271,7 @@ The following screen mockups and placeholder components still use mock data or s
 ### Data Sources Changed
 
 Files modified to use real repository data:
+
 - `app/patient/page.tsx` — Changed from hardcoded mock metrics to `getPatientDashboardData()`
 - `app/doctor/page.tsx` — Changed from hardcoded mock metrics to `getDoctorDashboardData()`
 - `app/doctor/appointments/page.tsx` — Changed from mock appointment list to `getDoctorAppointmentHistory()`
@@ -259,6 +283,7 @@ Files modified to use real repository data:
 ### Preserved Design System
 
 All existing CSS classes and design tokens remain unchanged:
+
 - Global color palette (`--gh-primary`, `--gh-text`, etc.)
 - Spacing scale (`--gh-spacing-*`)
 - Component classes (`.gh-card`, `.gh-button`, `.gh-badge`, etc.)
@@ -293,17 +318,17 @@ All existing CSS classes and design tokens remain unchanged:
 
 ## Implementation Summary
 
-| Aspect | Status | Notes |
-|--------|--------|-------|
-| Schema Audit | ✅ Complete | 17 models support all current workflows |
-| Repository Layer | ✅ Complete | 9 functions with authorization checks |
-| Authorization Tests | ✅ Complete | 4 tests validating cross-user access denial |
-| Patient Dashboard | ✅ Complete | Real data integration |
-| Doctor Dashboard | ✅ Complete | Real data integration |
-| Doctor Sub-Pages | ✅ Complete | Appointments, availability, profile integrated |
-| Doctor Messages | 🟡 Partial | Client-side state only, real-time integration deferred |
-| Patient Sub-Pages | 🔲 Planned | Design exists, implementation pending |
-| Build Validation | ✅ Complete | Typecheck clean, 20/20 tests pass, build succeeds |
+| Aspect              | Status      | Notes                                                  |
+| ------------------- | ----------- | ------------------------------------------------------ |
+| Schema Audit        | ✅ Complete | 17 models support all current workflows                |
+| Repository Layer    | ✅ Complete | 9 functions with authorization checks                  |
+| Authorization Tests | ✅ Complete | 4 tests validating cross-user access denial            |
+| Patient Dashboard   | ✅ Complete | Real data integration                                  |
+| Doctor Dashboard    | ✅ Complete | Real data integration                                  |
+| Doctor Sub-Pages    | ✅ Complete | Appointments, availability, profile integrated         |
+| Doctor Messages     | 🟡 Partial  | Client-side state only, real-time integration deferred |
+| Patient Sub-Pages   | 🔲 Planned  | Design exists, implementation pending                  |
+| Build Validation    | ✅ Complete | Typecheck clean, 20/20 tests pass, build succeeds      |
 
 ## Next Steps
 
@@ -316,10 +341,12 @@ All existing CSS classes and design tokens remain unchanged:
 ## Files Modified or Created
 
 ### New Files
+
 - `lib/repositories.ts` (320+ lines) — Core data-access layer
 - `lib/domain-data.test.ts` (93 lines) — Authorization validation tests
 
 ### Modified Files
+
 - `app/patient/page.tsx` — Integrated `getPatientDashboardData()`
 - `app/doctor/page.tsx` — Integrated `getDoctorDashboardData()`
 - `app/doctor/appointments/page.tsx` — Integrated `getDoctorAppointmentHistory()`
@@ -328,6 +355,7 @@ All existing CSS classes and design tokens remain unchanged:
 - `app/doctor/messages/page.tsx` — Updated to client-side state management (deferred real-time integration)
 
 ### Unchanged Files
+
 - `prisma/schema.prisma` — No changes required
 - `lib/auth.ts` — No changes required
 - `lib/authorization.ts` — No changes required

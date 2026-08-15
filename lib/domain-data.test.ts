@@ -3,7 +3,10 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 
 import { prisma } from "./prisma";
-import { getPatientDashboardData, getDoctorDashboardData } from "./repositories";
+import {
+  getPatientDashboardData,
+  getDoctorDashboardData,
+} from "./repositories";
 
 const makeEmail = (prefix: string) => `${prefix}-${randomUUID()}@example.com`;
 
@@ -54,7 +57,10 @@ async function createDoctorUser(email: string, name: string) {
 }
 
 test("patient can access own dashboard data", async () => {
-  const patient = await createPatientUser(makeEmail("patient-dashboard"), "Patient User");
+  const patient = await createPatientUser(
+    makeEmail("patient-dashboard"),
+    "Patient User",
+  );
 
   const data = await getPatientDashboardData(patient.id);
 
@@ -64,7 +70,10 @@ test("patient can access own dashboard data", async () => {
 });
 
 test("doctor can access own dashboard data", async () => {
-  const doctor = await createDoctorUser(makeEmail("doctor-dashboard"), "Doctor User");
+  const doctor = await createDoctorUser(
+    makeEmail("doctor-dashboard"),
+    "Doctor User",
+  );
 
   const data = await getDoctorDashboardData(doctor.id);
 

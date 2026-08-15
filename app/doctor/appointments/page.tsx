@@ -20,7 +20,10 @@ function getStatusBadgeColor(status: string): string {
 }
 
 function formatTime(date: Date): string {
-  return date.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  return date.toLocaleTimeString("en-US", {
+    hour: "numeric",
+    minute: "2-digit",
+  });
 }
 
 function getDayOfWeek(date: Date): string {
@@ -33,13 +36,13 @@ export default async function DoctorAppointmentsPage() {
   const authenticatedUser = requireRole(user, RoleType.DOCTOR);
 
   const appointmentHistory = await getDoctorAppointmentHistory(
-    authenticatedUser.id
+    authenticatedUser.id,
   );
 
   const confirmedCount = appointmentHistory.filter(
     (a) =>
       a.status.toLowerCase() === "confirmed" ||
-      a.status.toLowerCase() === "upcoming"
+      a.status.toLowerCase() === "upcoming",
   ).length;
 
   return (
@@ -49,7 +52,10 @@ export default async function DoctorAppointmentsPage() {
           <div className="gh-badge gh-badge--info">Appointments</div>
           <h1>Upcoming schedule</h1>
         </div>
-        <button type="button" className="gh-button gh-button--primary gh-button--md">
+        <button
+          type="button"
+          className="gh-button gh-button--primary gh-button--md"
+        >
           Add visit
         </button>
       </header>
@@ -63,7 +69,8 @@ export default async function DoctorAppointmentsPage() {
                 <h2>Patient visits</h2>
               </div>
               <span className="gh-badge gh-badge--success">
-                {confirmedCount} {confirmedCount === 1 ? "confirmed" : "confirmed"}
+                {confirmedCount}{" "}
+                {confirmedCount === 1 ? "confirmed" : "confirmed"}
               </span>
             </div>
 
@@ -76,7 +83,9 @@ export default async function DoctorAppointmentsPage() {
                 appointmentHistory.map((appointment) => (
                   <div key={appointment.id} className="gh-list-item">
                     <div>
-                      <strong>{appointment.patient?.user?.name || "Unknown Patient"}</strong>
+                      <strong>
+                        {appointment.patient?.user?.name || "Unknown Patient"}
+                      </strong>
                       <span>{appointment.notes || "Patient visit"}</span>
                     </div>
                     <div className="gh-list-item__meta">

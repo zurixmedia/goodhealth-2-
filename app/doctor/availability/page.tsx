@@ -38,7 +38,7 @@ export default async function DoctorAvailabilityPage() {
   const authenticatedUser = requireRole(user, RoleType.DOCTOR);
 
   const availabilitySchedule = await getDoctorAvailabilitySchedule(
-    authenticatedUser.id
+    authenticatedUser.id,
   );
   const leaveRequests = await getDoctorLeaveRequests(authenticatedUser.id);
 
@@ -59,7 +59,10 @@ export default async function DoctorAvailabilityPage() {
           <div className="gh-badge gh-badge--info">Availability</div>
           <h1>Schedule overview</h1>
         </div>
-        <button type="button" className="gh-button gh-button--secondary gh-button--md">
+        <button
+          type="button"
+          className="gh-button gh-button--secondary gh-button--md"
+        >
           Manage slots
         </button>
       </header>
@@ -89,9 +92,7 @@ export default async function DoctorAvailabilityPage() {
             <div className="gh-mini-grid">
               {availabilitySchedule.slice(0, 4).map((slot, idx) => (
                 <div key={idx} className="gh-mini-card">
-                  <strong>
-                    {getDayOfWeek(new Date(slot.dayOfWeek))}
-                  </strong>
+                  <strong>{getDayOfWeek(new Date(slot.dayOfWeek))}</strong>
                   <span>{formatTime(new Date(slot.startTime))}</span>
                   <span>{formatTime(new Date(slot.endTime))}</span>
                 </div>
@@ -119,7 +120,10 @@ export default async function DoctorAvailabilityPage() {
           ) : (
             <div className="gh-list-stack">
               {leaveRequests.map((request) => (
-                <div key={request.id} className="gh-list-item gh-list-item--compact">
+                <div
+                  key={request.id}
+                  className="gh-list-item gh-list-item--compact"
+                >
                   <div>
                     <strong>{request.reason || "Leave"}</strong>
                     <span>

@@ -6,7 +6,10 @@ export default function DoctorMessagesPage() {
           <div className="gh-badge gh-badge--info">Messages</div>
           <h1>Inbox</h1>
         </div>
-        <button type="button" className="gh-button gh-button--primary gh-button--md">
+        <button
+          type="button"
+          className="gh-button gh-button--primary gh-button--md"
+        >
           New message
         </button>
       </header>
@@ -61,8 +64,15 @@ export default function DoctorMessagesPage() {
           </div>
 
           <div className="gh-message-compose">
-            <input className="gh-input" placeholder="Type a message" aria-label="Type a message" />
-            <button type="button" className="gh-button gh-button--primary gh-button--md">
+            <input
+              className="gh-input"
+              placeholder="Type a message"
+              aria-label="Type a message"
+            />
+            <button
+              type="button"
+              className="gh-button gh-button--primary gh-button--md"
+            >
               Send
             </button>
           </div>

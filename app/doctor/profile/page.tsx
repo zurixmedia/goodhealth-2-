@@ -31,7 +31,10 @@ export default async function DoctorProfilePage() {
           <div className="gh-badge gh-badge--info">Profile</div>
           <h1>Doctor account</h1>
         </div>
-        <button type="button" className="gh-button gh-button--secondary gh-button--md">
+        <button
+          type="button"
+          className="gh-button gh-button--secondary gh-button--md"
+        >
           Edit profile
         </button>
       </header>
@@ -39,15 +42,20 @@ export default async function DoctorProfilePage() {
       <div className="gh-panel-grid">
         <article className="gh-card gh-panel">
           <div className="gh-profile-mini">
-            <div className="gh-avatar">{getInitials(doctorProfile.user.name || "DR")}</div>
+            <div className="gh-avatar">
+              {getInitials(doctorProfile.user.name || "DR")}
+            </div>
             <div>
               <strong>{doctorProfile.user.name || "Doctor"}</strong>
-              <small>{doctorProfile.doctorProfile?.specialization || "Medical Professional"}</small>
+              <small>
+                {doctorProfile.doctorProfile?.specialization ||
+                  "Medical Professional"}
+              </small>
             </div>
           </div>
           <div
             className={`gh-badge ${getVerificationBadgeColor(
-              doctorProfile.doctorProfile?.verificationStatus || "PENDING"
+              doctorProfile.doctorProfile?.verificationStatus || "PENDING",
             )}`}
           >
             {doctorProfile.doctorProfile?.verificationStatus || "Pending"}
@@ -65,12 +73,15 @@ export default async function DoctorProfilePage() {
           <div className="gh-meta-list">
             <div>
               <label>Specialty</label>
-              <span>{doctorProfile.doctorProfile?.specialization || "Not specified"}</span>
+              <span>
+                {doctorProfile.doctorProfile?.specialization || "Not specified"}
+              </span>
             </div>
             <div>
               <label>Hospital</label>
               <span>
-                {doctorProfile.doctorProfile?.hospital?.name || "Not affiliated"}
+                {doctorProfile.doctorProfile?.hospital?.name ||
+                  "Not affiliated"}
               </span>
             </div>
             <div>
@@ -91,7 +102,9 @@ export default async function DoctorProfilePage() {
           <div className="gh-meta-list">
             <div>
               <label>Verification</label>
-              <span>{doctorProfile.doctorProfile?.verificationStatus || "Pending"}</span>
+              <span>
+                {doctorProfile.doctorProfile?.verificationStatus || "Pending"}
+              </span>
             </div>
             <div>
               <label>Account status</label>
@@ -99,7 +112,9 @@ export default async function DoctorProfilePage() {
             </div>
             <div>
               <label>License number</label>
-              <span>{doctorProfile.doctorProfile?.licenseNumber || "Not provided"}</span>
+              <span>
+                {doctorProfile.doctorProfile?.licenseNumber || "Not provided"}
+              </span>
             </div>
           </div>
         </article>
