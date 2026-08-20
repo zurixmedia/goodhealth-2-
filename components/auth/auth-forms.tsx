@@ -67,7 +67,18 @@ export function SignInForm() {
         throw new Error(payload.error ?? "Invalid email or password.");
       }
 
-      router.push("/");
+      // Determine redirect destination based on user roles
+      const user = payload.user as { roles?: string[] } | undefined;
+      const userRoles = user?.roles ?? [];
+
+      if (userRoles.includes("PATIENT")) {
+        router.push("/patient");
+      } else if (userRoles.includes("DOCTOR")) {
+        router.push("/doctor");
+      } else {
+        router.push("/");
+      }
+
       router.refresh();
     } catch (caught) {
       setError(getErrorMessage(caught));
@@ -131,6 +142,10 @@ type SignUpState = {
   name: string;
   email: string;
   password: string;
+  role: "PATIENT" | "DOCTOR";
+  specialization: string;
+  licenseNumber: string;
+  yearsOfExperience: string;
 };
 
 export function SignUpForm() {
@@ -139,6 +154,10 @@ export function SignUpForm() {
     name: "",
     email: "",
     password: "",
+    role: "PATIENT",
+    specialization: "",
+    licenseNumber: "",
+    yearsOfExperience: "",
   });
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -156,6 +175,9 @@ export function SignUpForm() {
     const email = form.email.trim();
     const password = form.password.trim();
     const name = form.name.trim();
+    const specialization = form.specialization.trim();
+    const licenseNumber = form.licenseNumber.trim();
+    const yearsOfExperience = form.yearsOfExperience.trim();
 
     if (!email || !password) {
       setError("Email and password are required.");
@@ -179,6 +201,20 @@ export function SignUpForm() {
       return;
     }
 
+    const parsedYearsOfExperience = yearsOfExperience
+      ? Number(yearsOfExperience)
+      : null;
+
+    if (
+      yearsOfExperience &&
+      (parsedYearsOfExperience === null ||
+        !Number.isInteger(parsedYearsOfExperience) ||
+        parsedYearsOfExperience < 0)
+    ) {
+      setError("Years of experience must be a non-negative whole number.");
+      return;
+    }
+
     setIsSubmitting(true);
     setError("");
     setSuccess("");
@@ -187,7 +223,17 @@ export function SignUpForm() {
       const response = await fetch("/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: name || null, email, password }),
+        body: JSON.stringify({
+          name: name || null,
+          email,
+          password,
+          role: form.role,
+          specialization:
+            form.role === "DOCTOR" ? specialization || null : null,
+          licenseNumber: form.role === "DOCTOR" ? licenseNumber || null : null,
+          yearsOfExperience:
+            form.role === "DOCTOR" ? parsedYearsOfExperience : null,
+        }),
       });
 
       const payload = (await response.json()) as {
@@ -202,7 +248,15 @@ export function SignUpForm() {
       setSuccess(
         "Account created. You can sign in and continue to the next step.",
       );
-      setForm({ name: "", email: "", password: "" });
+      setForm({
+        name: "",
+        email: "",
+        password: "",
+        role: "PATIENT",
+        specialization: "",
+        licenseNumber: "",
+        yearsOfExperience: "",
+      });
       setTimeout(() => router.push("/sign-in"), 900);
     } catch (caught) {
       setError(getErrorMessage(caught));
@@ -213,6 +267,42 @@ export function SignUpForm() {
 
   return (
     <form className="gh-form" onSubmit={handleSubmit} noValidate>
+      <fieldset className="gh-role-picker">
+        <legend className="gh-field__label">I am joining as</legend>
+        <div className="gh-role-picker__options">
+          <label
+            className={`gh-role-option${form.role === "PATIENT" ? " gh-role-option--selected" : ""}`}
+          >
+            <input
+              type="radio"
+              name="role"
+              value="PATIENT"
+              checked={form.role === "PATIENT"}
+              onChange={() => onChange("role", "PATIENT")}
+            />
+            <span>
+              <strong>Patient</strong>
+              <small>Manage your care and appointments.</small>
+            </span>
+          </label>
+          <label
+            className={`gh-role-option${form.role === "DOCTOR" ? " gh-role-option--selected" : ""}`}
+          >
+            <input
+              type="radio"
+              name="role"
+              value="DOCTOR"
+              checked={form.role === "DOCTOR"}
+              onChange={() => onChange("role", "DOCTOR")}
+            />
+            <span>
+              <strong>Doctor</strong>
+              <small>Join care teams and manage patients.</small>
+            </span>
+          </label>
+        </div>
+      </fieldset>
+
       <label className="gh-field">
         <span className="gh-field__label">Full name</span>
         <Input
@@ -224,6 +314,56 @@ export function SignUpForm() {
           placeholder="Jane Doe"
         />
       </label>
+
+      {form.role === "DOCTOR" ? (
+        <div className="gh-form__section">
+          <div>
+            <div className="gh-field__label">Professional details</div>
+            <p className="gh-form__hint">
+              These details are optional and can be completed while your profile
+              is pending verification.
+            </p>
+          </div>
+          <label className="gh-field">
+            <span className="gh-field__label">Specialty</span>
+            <Input
+              type="text"
+              name="specialization"
+              value={form.specialization}
+              onChange={(event) =>
+                onChange("specialization", event.target.value)
+              }
+              placeholder="e.g. Internal Medicine"
+            />
+          </label>
+          <label className="gh-field">
+            <span className="gh-field__label">License number</span>
+            <Input
+              type="text"
+              name="licenseNumber"
+              value={form.licenseNumber}
+              onChange={(event) =>
+                onChange("licenseNumber", event.target.value)
+              }
+              placeholder="Optional"
+            />
+          </label>
+          <label className="gh-field">
+            <span className="gh-field__label">Years of experience</span>
+            <Input
+              type="number"
+              name="yearsOfExperience"
+              min="0"
+              step="1"
+              value={form.yearsOfExperience}
+              onChange={(event) =>
+                onChange("yearsOfExperience", event.target.value)
+              }
+              placeholder="Optional"
+            />
+          </label>
+        </div>
+      ) : null}
 
       <label className="gh-field">
         <span className="gh-field__label">Email</span>

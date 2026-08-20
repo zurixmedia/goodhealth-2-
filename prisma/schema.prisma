@@ -349,19 +349,23 @@ model Message {
 }
 
 model Call {
-  id              String          @id @default(uuid())
-  appointmentId   String?
-  callerId        String
-  calleeId        String
-  type            CallType        @default(AUDIO)
-  status          String          @default("INITIATED")
-  startedAt       DateTime?
-  endedAt         DateTime?
-  createdAt       DateTime        @default(now())
-  updatedAt       DateTime        @updatedAt
-  appointment     Appointment?    @relation(fields: [appointmentId], references: [id])
-  caller          User            @relation("CallCaller", fields: [callerId], references: [id], onDelete: Cascade)
-  callee          User            @relation("CallCallee", fields: [calleeId], references: [id], onDelete: Cascade)
+  id               String            @id @default(uuid())
+  appointmentId    String?
+  callerId         String
+  calleeId         String
+  type             CallType          @default(AUDIO)
+  status           String            @default("INITIATED")
+  startedAt        DateTime?
+  endedAt          DateTime?
+  providerRoomName String?
+  providerRoomUrl  String?
+  doctorJoinedAt   DateTime?
+  patientJoinedAt  DateTime?
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  appointment      Appointment?      @relation(fields: [appointmentId], references: [id])
+  caller           User              @relation("CallCaller", fields: [callerId], references: [id], onDelete: Cascade)
+  callee           User              @relation("CallCallee", fields: [calleeId], references: [id], onDelete: Cascade)
   callParticipants CallParticipant[]
 }
 

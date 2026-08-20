@@ -8,6 +8,9 @@ export async function POST(request: NextRequest) {
       password?: string;
       name?: string;
       role?: "PATIENT" | "DOCTOR";
+      specialization?: string;
+      licenseNumber?: string;
+      yearsOfExperience?: number;
     };
 
     const user = await registerUser({
@@ -15,6 +18,9 @@ export async function POST(request: NextRequest) {
       password: body.password ?? "",
       name: body.name ?? null,
       role: body.role === "DOCTOR" ? "DOCTOR" : "PATIENT",
+      specialization: body.specialization ?? null,
+      licenseNumber: body.licenseNumber ?? null,
+      yearsOfExperience: body.yearsOfExperience ?? null,
     });
 
     return NextResponse.json({ user }, { status: 201 });

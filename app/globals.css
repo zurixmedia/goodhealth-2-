@@ -304,6 +304,63 @@ img {
   gap: 1rem;
 }
 
+.gh-role-picker {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.gh-role-picker__options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.gh-role-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  min-width: 0;
+  padding: 0.875rem;
+  border: 1px solid var(--gh-border-soft);
+  border-radius: var(--gh-radius-md);
+  cursor: pointer;
+}
+
+.gh-role-option--selected {
+  border-color: var(--gh-primary);
+  background: var(--gh-primary-soft);
+}
+
+.gh-role-option input {
+  margin-top: 0.2rem;
+  accent-color: var(--gh-primary);
+}
+
+.gh-role-option span {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.gh-role-option small,
+.gh-form__hint {
+  color: var(--gh-text-muted);
+  line-height: 1.45;
+}
+
+.gh-form__section {
+  display: grid;
+  gap: 1rem;
+  padding-top: 0.25rem;
+}
+
+.gh-form__hint {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+}
+
 .gh-field {
   display: grid;
   gap: 0.5rem;
@@ -339,6 +396,12 @@ img {
   border-radius: 0.75rem;
   border: 1px solid transparent;
   line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .gh-role-picker__options {
+    grid-template-columns: 1fr;
+  }
 }
 
 .gh-form__error {

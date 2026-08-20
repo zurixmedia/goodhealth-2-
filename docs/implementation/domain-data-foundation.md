@@ -59,6 +59,30 @@ DoctorProfile (1) ← → (M) LeaveRequest
 
 **No schema migrations were required** — the existing schema already supports all current product requirements and is forward-compatible with planned features (subscriptions, messaging, telehealth calls).
 
+## Account Initialization
+
+Registration supports both PATIENT and DOCTOR roles. A PATIENT registration creates
+the User, PATIENT UserRole, and linked PatientProfile in one transaction. A DOCTOR
+registration creates the User, DOCTOR UserRole, and linked DoctorProfile in the
+same transaction.
+
+Doctor onboarding currently accepts the existing account fields plus optional
+DoctorProfile fields: specialization, license number, and years of experience.
+Hospital affiliation is not collected because `hospitalId` is optional and the
+current signup architecture does not create or select hospitals.
+
+Both roles start with `PENDING_VERIFICATION` account status. New DoctorProfile
+records start with `PENDING` verification status. Email verification continues to
+use the existing token architecture, and registration does not create a session;
+the user signs in after the success state. No administrator verification workflow
+or email delivery provider is implemented by this task.
+
+Existing development accounts created before profile initialization was added may
+be missing their role-specific profile. They must either be recreated or repaired
+explicitly with `DEV_PROFILE_REPAIR_CONFIRM=YES npm run repair:development-profiles`.
+The repair command refuses to run in production and creates only missing profiles;
+it does not overwrite existing records or change roles.
+
 ## Data-Access Layer
 
 ### Repository Functions

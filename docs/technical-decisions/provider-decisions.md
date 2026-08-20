@@ -135,17 +135,19 @@ Required Environment Variables:
 ---
 
 Service: Telehealth / Video
-Recommended Provider: Provider decision required — recommended options: Twilio Programmable Video or Vonage (TokBox) for managed video; Jitsi self-hosted as an alternative
-Why Recommended: Real-time video is complex to host and scale securely. Managed providers simplify signaling, NAT traversal (TURN/STUN), and optional recording. The design shows calls/telehealth but does not explicitly document recording requirements — if recordings are required, a managed provider with recording support is recommended.
-Required?: Yes (for call feature), but provider selection can wait until call workflow is fully specified
+Recommended Provider: Daily (Daily.co)
+Alternative: LiveKit (runner-up), Twilio Programmable Video (re-evaluated; sunset decision reversed in Oct 2024), Vonage Video API.
+Why Recommended: Daily provides native React hooks (@daily-co/daily-react), self-service Healthcare add-on ($500/mo with BAA), zero PII/media retention configuration, ephemeral REST JWT tokens, 10,000 free video participant minutes/month, and complete freedom to render GoodHealth glassmorphism UI.
+Required?: Yes (for virtual consultations)
 Required Environment Variables:
 
-- VIDEO_API_KEY
-- VIDEO_API_SECRET
-  Used By: Call/telehealth sessions
-  Implementation Phase: Telehealth implementation
-  Account Creation Required?: NO (defer to implementation planning)
-  Decision Status: NEEDS HUMAN DECISION
+- DAILY_API_KEY
+- DAILY_DOMAIN
+- DAILY_WEBHOOK_SECRET
+  Used By: Telehealth virtual consultation session creation, token signing, and event webhooks
+  Implementation Phase: Task 19 (Telehealth Implementation)
+  Account Creation Required?: YES (Project owner must register at Daily.co, enable Healthcare add-on/BAA, and obtain API key)
+  Decision Status: RECOMMENDED (Decision finalized in Task 18A)
 
 ---
 

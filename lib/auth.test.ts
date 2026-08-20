@@ -26,6 +26,8 @@ import {
   createEmailVerificationToken,
   verifyEmailToken,
 } from "./auth";
+import { prisma } from "./prisma";
+import { getDoctorDashboardData, getDoctorProfileData } from "./repositories";
 
 const makeEmail = (prefix: string) => `${prefix}-${randomUUID()}@example.com`;
 
@@ -59,6 +61,77 @@ test("registerUser rejects duplicate email addresses", async () => {
       registerUser({ email, password: "AnotherPass!123", name: "Second User" }),
     /already exists|duplicate/i,
   );
+});
+
+test("registering a patient creates the required patient profile and dashboard access succeeds", async () => {
+  const email = makeEmail("patient-profile");
+
+  const user = await registerUser({
+    email,
+    password: "SecurePass!123",
+    name: "Patient Profile User",
+    role: "PATIENT",
+  });
+
+  const patientUser = await prisma.user.findUnique({
+    where: { id: user.id },
+    include: { roles: true, patientProfile: true },
+  });
+
+  assert.ok(patientUser);
+  assert.deepEqual(
+    patientUser.roles.map((entry) => entry.role),
+    ["PATIENT"],
+  );
+  assert.ok(patientUser.patientProfile);
+  assert.equal(patientUser.patientProfile?.userId, user.id);
+
+  const { sessionToken } = await signIn({ email, password: "SecurePass!123" });
+  const currentUser = await getAuthenticatedUser(sessionToken);
+
+  assert.ok(currentUser);
+  assert.equal(currentUser?.roles.includes("PATIENT"), true);
+});
+
+test("registering a doctor creates the required doctor profile and dashboard access succeeds", async () => {
+  const email = makeEmail("doctor-profile");
+
+  const user = await registerUser({
+    email,
+    password: "SecurePass!123",
+    name: "Doctor Profile User",
+    role: "DOCTOR",
+    specialization: "Internal Medicine",
+    licenseNumber: "LIC-123",
+    yearsOfExperience: 8,
+  });
+
+  const doctorUser = await prisma.user.findUnique({
+    where: { id: user.id },
+    include: { roles: true, doctorProfile: true },
+  });
+
+  assert.ok(doctorUser);
+  assert.deepEqual(
+    doctorUser.roles.map((entry) => entry.role),
+    ["DOCTOR"],
+  );
+  assert.ok(doctorUser.doctorProfile);
+  assert.equal(doctorUser.doctorProfile?.userId, user.id);
+  assert.equal(doctorUser.doctorProfile?.verificationStatus, "PENDING");
+  assert.equal(doctorUser.doctorProfile?.specialization, "Internal Medicine");
+  assert.equal(doctorUser.doctorProfile?.licenseNumber, "LIC-123");
+  assert.equal(doctorUser.doctorProfile?.yearsOfExperience, 8);
+  assert.equal("passwordHash" in user, false);
+
+  const { sessionToken } = await signIn({ email, password: "SecurePass!123" });
+  const currentUser = await getAuthenticatedUser(sessionToken);
+  assert.equal(currentUser?.roles.includes("DOCTOR"), true);
+
+  const dashboard = await getDoctorDashboardData(user.id, user.id);
+  const profile = await getDoctorProfileData(user.id, user.id);
+  assert.equal(dashboard.profile.userId, user.id);
+  assert.equal(profile.doctorProfile?.userId, user.id);
 });
 
 test("signIn creates a session and getAuthenticatedUser resolves the current user", async () => {

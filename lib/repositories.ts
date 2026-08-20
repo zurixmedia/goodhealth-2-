@@ -1,7 +1,4 @@
 import { prisma } from "./prisma";
-import { requireResourceOwnership } from "./authorization";
-
-type AuthUser = { id: string };
 
 /**
  * Patient dashboard data repository

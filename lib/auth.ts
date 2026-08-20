@@ -81,6 +81,9 @@ export async function registerUser(input: {
   password: string;
   name?: string | null;
   role?: RoleType;
+  specialization?: string | null;
+  licenseNumber?: string | null;
+  yearsOfExperience?: number | null;
 }): Promise<UserSafe> {
   const email = normalizeEmail(input.email);
   const password = input.password.trim();
@@ -102,6 +105,14 @@ export async function registerUser(input: {
 
   const passwordHash = await hashPassword(password);
   const role = input.role ?? DEFAULT_ROLE;
+  const yearsOfExperience = input.yearsOfExperience ?? null;
+
+  if (
+    yearsOfExperience !== null &&
+    (!Number.isInteger(yearsOfExperience) || yearsOfExperience < 0)
+  ) {
+    throw new Error("Years of experience must be a non-negative whole number.");
+  }
 
   const user = await prisma.$transaction(async (tx) => {
     const createdUser = await tx.user.create({
@@ -122,6 +133,23 @@ export async function registerUser(input: {
         role,
       },
     });
+
+    if (role === RoleType.PATIENT) {
+      await tx.patientProfile.create({
+        data: {
+          userId: createdUser.id,
+        },
+      });
+    } else if (role === RoleType.DOCTOR) {
+      await tx.doctorProfile.create({
+        data: {
+          userId: createdUser.id,
+          specialization: input.specialization?.trim() || null,
+          licenseNumber: input.licenseNumber?.trim() || null,
+          yearsOfExperience,
+        },
+      });
+    }
 
     return {
       ...createdUser,

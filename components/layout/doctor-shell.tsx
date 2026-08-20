@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { LogoutButton } from "./logout-button";
 
 export type DoctorShellProps = {
   children: ReactNode;
@@ -13,7 +14,9 @@ export function DoctorShell({ children, title }: DoctorShellProps) {
         className="gh-sidebar gh-sidebar--doctor"
         aria-label="Doctor navigation"
       >
-        <div className="gh-sidebar__brand">GoodHealth</div>
+        <Link href="/doctor" className="gh-sidebar__brand">
+          GoodHealth
+        </Link>
         <nav className="gh-sidebar__nav" aria-label="Doctor menu">
           <Link href="/doctor">Overview</Link>
           <Link href="/doctor/appointments">Appointments</Link>
@@ -21,6 +24,9 @@ export function DoctorShell({ children, title }: DoctorShellProps) {
           <Link href="/doctor/availability">Availability</Link>
           <Link href="/doctor/profile">Profile</Link>
         </nav>
+        <div className="gh-sidebar__footer">
+          <LogoutButton />
+        </div>
       </aside>
       <div className="gh-app-layout">
         <header className="gh-app-header">
