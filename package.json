@@ -7,7 +7,8 @@
   },
   "scripts": {
     "dev": "dotenv -e .env.local -o -- next dev",
-    "build": "dotenv -e .env.local -o -- next build",
+    "postinstall": "prisma generate",
+    "build": "prisma generate && dotenv -e .env.local -o -- next build",
     "start": "dotenv -e .env.local -o -- next start",
     "lint": "dotenv -e .env.local -o -- next lint",
     "typecheck": "dotenv -e .env.local -o -- tsc --noEmit",
